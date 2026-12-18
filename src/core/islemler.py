@@ -101,3 +101,8 @@ def damga(d: np.ndarray, metin: str = "© Fenerbahçe") -> np.ndarray:
     ciz.text((x - sol, y - ust), metin, fill=(255, 255, 255, 235), font=font)
  
     return np.array(Image.alpha_composite(im, katman).convert("RGB"))
+
+def histogram(d: np.ndarray) -> np.ndarray:
+    """Görüntünün 256 seviyeli parlaklık histogramını hesaplar."""
+    g = gri(d)[:, :, 0]
+    return np.bincount(g.flatten(), minlength=256)
